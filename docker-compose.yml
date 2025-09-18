@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  microsoft-pres:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      # Variables d'environnement à définir
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - AZURE_SEARCH_ENDPOINT=${AZURE_SEARCH_ENDPOINT}
+      - AZURE_SEARCH_API_KEY=${AZURE_SEARCH_API_KEY}
+      - AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING}
+      - AZURE_STORAGE_ACCOUNT_NAME=${AZURE_STORAGE_ACCOUNT_NAME}
+      # Configuration Gradio
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+    volumes:
+      # Monte le fichier .env local (optionnel)
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    container_name: microsoft-pres-agent

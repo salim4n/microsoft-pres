@@ -1,0 +1,37 @@
+# Fichiers Git
+.git
+.gitignore
+
+# Environnements virtuels Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Variables d'environnement sensibles
+.env
+
+# Fichiers temporaires et caches
+.gradio/
+*.log
+.DS_Store
+Thumbs.db
+
+# Documentation et fichiers de développement
+README.md
+LICENSE
+*.md
+
+# Fichiers IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Fichiers de test
+tests/
+test_*
+*_test.py
